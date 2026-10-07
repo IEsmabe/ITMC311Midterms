@@ -24,4 +24,20 @@ router.post("/", (req, res) => {
   res.status(201).json(ticket);
 });
 
+router.post("/api/tickets", (req, res) => {
+  const { title, description } = req.body;
+
+  const newTicket = {
+    id: Date.now(),
+    title,
+    description,
+    status: "open",
+    createdAt: new Date()
+  };
+
+  tickets.push(newTicket);
+
+  res.status(201).json(newTicket);
+});
+
 module.exports = router;
