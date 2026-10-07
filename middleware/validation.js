@@ -9,5 +9,5 @@ const validateTicket = (req, res, next) => {
             });
         }
     }
-    nest();
+    next();
 };
